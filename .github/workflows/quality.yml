@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       - name: Check browser scripts
         run: |
           node --check app.js
@@ -21,5 +21,5 @@ jobs:
       - name: Test isolated Neon runtime
         run: |
           node --input-type=module -e 'const r=await fetch("https://br-steep-bar-beipn5bj-ladyhealth.compute.c-9.us-east-2.aws.neon.tech/",{signal:AbortSignal.timeout(20000)}); const t=await r.text(); console.log("diagnostic status:",r.status,"body:",t); if(r.status!==200) process.exit(1); const j=JSON.parse(t); if(j.ok!==true) process.exit(1)'
-      - name: Smoke test live API
-        run: node scripts/smoke-test.mjs
+      - name: Smoke test bundled API against production database (read-only checks)
+        run: LADY_API_URL=https://br-steep-bar-beipn5bj-ladybundlecheck.compute.c-9.us-east-2.aws.neon.tech node scripts/smoke-test.mjs
