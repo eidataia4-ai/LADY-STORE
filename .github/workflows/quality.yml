@@ -1,0 +1,22 @@
+name: Project quality checks
+on:
+  push:
+    branches: [main, rebuild-v2]
+  pull_request:
+    branches: [main]
+jobs:
+  syntax-and-api-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check browser scripts
+        run: |
+          node --check app.js
+          node --check admin.js
+      - name: Check Neon function source syntax
+        run: node --input-type=module --check < neon-function/index.js
+      - name: Smoke test live API
+        run: node scripts/smoke-test.mjs
