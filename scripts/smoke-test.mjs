@@ -66,4 +66,6 @@ const login = await request("/admin/login", {
   body: JSON.stringify({ password: "invalid-smoke-test-password-2026" })
 });
 assert.equal(login.status, 401, "Invalid admin password must be rejected with HTTP 401");
+const protectedOrders = await request("/admin/orders");
+assert.equal(protectedOrders.status, 401, "Admin orders must reject unauthenticated access");
 console.log("LADY STORE smoke tests passed: health, settings, products, CORS, invalid admin login rejection" + (process.env.LADY_TEST_WRITE === "1" ? ", order creation, stock deduction, delivery total, order tracking." : "."));
