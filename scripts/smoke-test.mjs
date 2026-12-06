@@ -34,8 +34,11 @@ if (process.env.LADY_TEST_WRITE === "1") {
       }]
     })
   });
+  const orderText = await orderResponse.text();
+  let orderPayload = {};
+  try { orderPayload = JSON.parse(orderText); } catch {}
+  console.log("QA order response:", orderResponse.status, orderText.slice(0, 1200));
   assert.equal(orderResponse.status, 201, "Order creation must return HTTP 201");
-  const orderPayload = await orderResponse.json();
   assert.ok(orderPayload.order?.order_number, "Created order must have an order number");
   assert.equal(Number(orderPayload.order.total), Number(orderPayload.order.subtotal) + Number(orderPayload.order.delivery_fee), "Order total must include delivery");
   const afterProducts = await (await request("/products")).json();
