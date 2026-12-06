@@ -1,6 +1,6 @@
 const API="https://br-steep-bar-beipn5bj-ladyapi.compute.c-9.us-east-2.aws.neon.tech";
 const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),money=n=>Number(n||0).toLocaleString("ar-EG")+" ج.م";
-let token=sessionStorage.getItem("lady_admin_token")||"";
+let token=sessionStorage.getItem("lady_admin_token")||"";const waPhone=p=>{let d=String(p||"").replace(/\\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.startsWith("0"))d="20"+d.slice(1);else if(d.length===10&&d.startsWith("1"))d="20"+d;return d};
 async function api(path,options={}){const r=await fetch(API+path,{...options,headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{}),...(options.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok){if(r.status===401){token="";sessionStorage.removeItem("lady_admin_token");$("adminPanel").hidden=true;$("loginPanel").hidden=false}throw new Error(d.error||"تعذر تنفيذ العملية")}return d}
 function msg(s,error=false){$("adminMsg").textContent=s;$("adminMsg").className=error?"error":"success"}
 function showAdmin(){$("loginPanel").hidden=true;$("adminPanel").hidden=false;loadProducts();loadOrders();loadSettings()}
