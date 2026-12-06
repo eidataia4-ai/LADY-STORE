@@ -22,4 +22,4 @@ jobs:
         run: |
           node --input-type=module -e 'const r=await fetch("https://br-steep-bar-beipn5bj-ladyhealth.compute.c-9.us-east-2.aws.neon.tech/",{signal:AbortSignal.timeout(20000)}); const t=await r.text(); console.log("diagnostic status:",r.status,"body:",t); if(r.status!==200) process.exit(1); const j=JSON.parse(t); if(j.ok!==true) process.exit(1)'
       - name: Smoke test bundled API against production database (read-only checks)
-        run: LADY_API_URL=https://br-steep-bar-beipn5bj-ladybundlecheck.compute.c-9.us-east-2.aws.neon.tech node scripts/smoke-test.mjs
+        run: LADY_API_URL=https://br-green-cloud-bevfvi3d-ladyqaapi.compute.c-9.us-east-2.aws.neon.tech LADY_TEST_WRITE=1 node scripts/smoke-test.mjs
