@@ -18,5 +18,8 @@ jobs:
           node --check admin.js
       - name: Check Neon function source syntax
         run: node --input-type=module --check < neon-function/index.js
+      - name: Test isolated Neon runtime
+        run: |
+          node --input-type=module -e 'const r=await fetch("https://br-steep-bar-beipn5bj-ladyhealth.compute.c-9.us-east-2.aws.neon.tech/",{signal:AbortSignal.timeout(20000)}); const t=await r.text(); console.log("diagnostic status:",r.status,"body:",t); if(r.status!==200) process.exit(1); const j=JSON.parse(t); if(j.ok!==true) process.exit(1)'
       - name: Smoke test live API
         run: node scripts/smoke-test.mjs
