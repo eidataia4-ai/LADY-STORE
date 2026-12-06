@@ -1,4 +1,4 @@
-name: Project quality checks (order identity fix)
+name: Project quality checks (isolated integration run)
 on:
   push:
     branches: [main, rebuild-v2]
