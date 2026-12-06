@@ -1,4 +1,4 @@
-const API="/api";
+const API="https://br-steep-bar-beipn5bj-ladyapi.compute.c-9.us-east-2.aws.neon.tech";
 const CATEGORIES=["الكل","ملابس حريمي","لانجري","كوتشيات","ملابس أطفال","شنط","ملابس رجالي"];
 const $=id=>document.getElementById(id);
 const money=n=>Number(n||0).toLocaleString("ar-EG")+" ج.م";
