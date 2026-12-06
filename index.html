@@ -1,20 +1,46 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173d35"><meta name="description" content="LADY STORE - ملابس وإكسسوارات لكل العائلة">
-<title>LADY STORE | المتجر</title><link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173d35">
+<meta name="description" content="LADY STORE - ملابس حريمي، لانجري، كوتشيات، ملابس أطفال، شنط وملابس رجالي.">
+<title>LADY STORE | اختاري إطلالتك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="contact-strip"><span>خدمة العملاء والتواصل</span><a href="tel:01221243630" dir="ltr">01221243630</a><a href="https://wa.me/201221243630" target="_blank" rel="noopener">تواصل واتساب</a></div>
-<header class="topbar"><a class="brand" href="./">LADY <span>STORE</span></a><nav><a href="#products">المنتجات</a><a href="#categories">الأقسام</a></nav><button class="icon-btn" id="cartOpen">السلة <b id="cartCount">0</b></button></header>
-<section class="hero"><div><p class="eyebrow">NEW COLLECTION</p><h1>اختاري إطلالتك<br><em>بكل سهولة</em></h1><p>أزياء وقطع مميزة ليكي ولعيلتك.</p><a class="primary-btn" href="#products">تسوقي الآن</a></div><div class="hero-art"><span>STYLE</span><strong>LADY<br>STORE</strong></div></section>
+<div class="contact-strip"><span>خدمة العملاء</span><a id="servicePhone" href="tel:01221243630" dir="ltr">01221243630</a><a id="serviceWhatsapp" href="https://wa.me/201221243630" target="_blank" rel="noopener">تواصلي معنا عبر واتساب</a></div>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="LADY STORE الصفحة الرئيسية"><span class="brand-mark">L</span><span>LADY <b>STORE</b><small>FASHION & MORE</small></span></a>
+  <nav class="desktop-nav"><a href="#categories">الأقسام</a><a href="#products">المنتجات</a><a href="#trackOrder">تتبع الطلب</a></nav>
+  <button class="cart-open" id="cartOpen" type="button"><span>سلة التسوق</span><b id="cartCount">0</b></button>
+</header>
 <main>
-<section id="categories"><div class="section-head"><div><small>EXPLORE</small><h2>تسوق حسب القسم</h2></div></div><div class="category-list" id="categoryList"></div></section>
-<section id="products"><div class="section-head"><div><small>OUR COLLECTION</small><h2>أحدث المنتجات</h2></div><input id="searchInput" placeholder="ابحثي عن منتج..."></div><div class="product-grid" id="productGrid"><p class="muted">جاري تحميل المنتجات...</p></div></section>
-<section id="trackOrder" style="width:88%;margin:55px auto"><div class="section-head"><div><small>ORDER TRACKING</small><h2>تابعي حالة طلبك</h2></div></div><form id="trackingForm" style="max-width:620px"><label>رقم الطلب<input name="code" required placeholder="رقم الطلب"></label><label>رقم الهاتف<input name="phone" required inputmode="tel" placeholder="رقم الهاتف المسجل"></label><button class="primary-btn" type="submit">تتبع الطلب</button><p id="trackingResult" role="status"></p></form></section></main>
-<footer><b>LADY STORE</b><p>الأناقة تبدأ من اختيارك.</p><small>© LADY STORE</small></footer>
-<div class="overlay" id="cartOverlay"><aside class="drawer"><div class="drawer-head"><h2>سلة التسوق</h2><button class="icon-btn" id="cartClose">✕</button></div><div id="cartItems"></div><div class="totals"><p>إجمالي المنتجات <b id="subtotal">0 ج.م</b></p><p>الشحن <b id="shippingDisplay">يحدده المتجر</b></p><p class="grand">الإجمالي النهائي <b id="total">0 ج.م + الشحن</b></p></div><button class="primary-btn full" id="checkoutOpen">إتمام الطلب</button></aside></div>
-<div class="modal" id="checkoutModal"><div class="modal-card"><button class="close" id="checkoutClose">✕</button><h2>تأكيد الطلب</h2><p class="muted">من فضلك راجعي بيانات التوصيل قبل الإرسال.</p><form id="checkoutForm"><label>الاسم بالكامل<input name="customer_name" required minlength="3" autocomplete="name"></label><label>رقم الهاتف<input name="phone" required inputmode="tel" pattern="(\+?20)?0?1[0125][0-9]{8}|\+?[1-9][0-9]{8,14}" placeholder="01xxxxxxxxx"></label><label>العنوان بالتفصيل<textarea name="address" required minlength="8"></textarea></label><label>ملاحظات (اختياري)<textarea name="notes"></textarea></label><div class="confirm-summary" id="checkoutSummary"></div><label class="check"><input type="checkbox" required> أؤكد صحة بياناتي والعنوان</label><button class="primary-btn full" type="submit">إرسال الطلب</button></form><div id="orderResult"></div></div></div>
+<section class="hero">
+  <div class="hero-copy"><span class="eyebrow">YOUR STYLE, YOUR STORY</span><h1>اختاري إطلالتك<br><em>بكل سهولة</em></h1><p>تسوقي أحدث الاختيارات ليكي ولعيلتك من مكان واحد.</p><a class="button button-gold" href="#products">اكتشفي المجموعة <span>←</span></a><div class="hero-note"><span class="note-dot"></span> تسوق سهل · طلب مباشر · دفع عند الاستلام</div></div>
+  <div class="hero-visual" aria-hidden="true"><div class="hero-circle circle-one"></div><div class="hero-circle circle-two"></div><div class="hero-stamp">LADY<br><b>STORE</b><small>EST. 2026</small></div><div class="hero-ribbon">NEW COLLECTION</div></div>
+</section>
+<section class="benefits" aria-label="مميزات المتجر"><div><span class="benefit-icon">✦</span><b>اختيارات متنوعة</b><small>لكل أفراد العائلة</small></div><div><span class="benefit-icon">✓</span><b>طلب سهل</b><small>في خطوات بسيطة</small></div><div><span class="benefit-icon">♡</span><b>دفع عند الاستلام</b><small>بدون دفع إلكتروني</small></div></section>
+<section id="categories" class="section">
+  <div class="section-heading"><div><span class="eyebrow">SHOP BY CATEGORY</span><h2>تسوقي حسب القسم</h2></div><p>اختاري القسم المفضل وابدئي التصفح.</p></div>
+  <div class="category-list" id="categoryList"></div>
+</section>
+<section id="products" class="section products-section">
+  <div class="section-heading"><div><span class="eyebrow">THE COLLECTION</span><h2>اختياراتنا ليكي</h2></div><div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحثي عن منتج..." aria-label="ابحثي عن منتج"></div></div>
+  <div class="results-line"><span id="resultsCount">جاري تحميل المنتجات...</span><button id="clearFilters" class="text-button" type="button">مسح التصفية</button></div>
+  <div class="product-grid" id="productGrid"><div class="loading-card">جاري تحميل المجموعة...</div></div>
+</section>
+<section id="trackOrder" class="track-section">
+  <div><span class="eyebrow">ORDER TRACKING</span><h2>طلبك فين دلوقتي؟</h2><p>اكتبي رقم الطلب ورقم الهاتف المسجل لمتابعة الحالة.</p></div>
+  <form id="trackingForm" class="track-form"><label>رقم الطلب<input name="code" required inputmode="numeric" placeholder="مثال: 100001"></label><label>رقم الهاتف<input name="phone" required inputmode="tel" placeholder="01xxxxxxxxx"></label><button class="button button-dark" type="submit">تتبع الطلب</button><p id="trackingResult" role="status" aria-live="polite"></p></form>
+</section>
+</main>
+<footer><a class="brand footer-brand" href="./"><span class="brand-mark">L</span><span>LADY <b>STORE</b><small>FASHION & MORE</small></span></a><p>اختيارات مميزة ليكي ولعيلتك.</p><small>© 2026 LADY STORE — جميع الحقوق محفوظة</small></footer>
+<div class="overlay" id="cartOverlay" aria-hidden="true"><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="drawer-head"><div><span class="eyebrow">YOUR BAG</span><h2 id="cartTitle">سلة التسوق</h2></div><button class="close-button" id="cartClose" type="button" aria-label="إغلاق">×</button></div><div id="cartItems"></div><div class="cart-bottom"><div class="totals"><p>إجمالي المنتجات <b id="subtotal">0 ج.م</b></p><p>التوصيل <b id="shippingDisplay">يحدده المتجر</b></p><p class="grand-total">الإجمالي النهائي <b id="total">0 ج.م</b></p></div><button class="button button-gold full-width" id="checkoutOpen" type="button">إتمام الطلب</button><small class="secure-note">الدفع نقدًا عند الاستلام</small></div></aside></div>
+<div class="modal" id="checkoutModal" aria-hidden="true"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle"><button class="close-button modal-close" id="checkoutClose" type="button" aria-label="إغلاق">×</button><span class="eyebrow">ALMOST THERE</span><h2 id="checkoutTitle">تأكيد بيانات الطلب</h2><p class="muted">راجعي بيانات التوصيل قبل إرسال الطلب.</p><form id="checkoutForm"><label>الاسم بالكامل<input name="customer_name" required minlength="3" autocomplete="name" placeholder="اكتبي اسمك"></label><label>رقم الهاتف<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></label><label>العنوان بالتفصيل<textarea name="address" required minlength="8" autocomplete="street-address" placeholder="المحافظة، المنطقة، الشارع، رقم العقار وأي علامة مميزة"></textarea></label><label>ملاحظات إضافية <small>(اختياري)</small><textarea name="notes" placeholder="أي تفاصيل تساعد في التوصيل"></textarea></label><div class="confirm-summary" id="checkoutSummary"></div><label class="check-row"><input type="checkbox" required> أؤكد صحة بياناتي والمنتجات المختارة.</label><button class="button button-dark full-width" type="submit">إرسال الطلب</button></form><div id="orderResult" aria-live="polite"></div></div></div>
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>
