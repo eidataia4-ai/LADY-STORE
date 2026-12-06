@@ -21,6 +21,7 @@ async function submitOrder(e){
  e.preventDefault();
  const form=e.currentTarget||$("checkoutForm");
  const btn=form.querySelector('button[type="submit"]');
+ let waPopup=null;
  if(!btn)return;
  if(btn.dataset.sending==="1")return;
  const f=new FormData(form),phone=String(f.get("phone")||""),name=String(f.get("customer_name")||"").trim(),address=String(f.get("address")||"").trim();
@@ -32,7 +33,7 @@ async function submitOrder(e){
   if(!cart.length)throw new Error("السلة فارغة.");
   const wa=normalizePhone(settings.whatsapp_phone||"201221243630");
   if(wa.length<10)throw new Error("رقم واتساب المتجر غير مضبوط. تواصلي مع إدارة المتجر.");
-  const popup=window.open("about:blank","_blank");
+  waPopup=window.open("about:blank","_blank");
   btn.dataset.sending="1";btn.disabled=true;btn.textContent="جارٍ حفظ الطلب على الموقع...";
   const payload={customer_name:name,phone:normalizePhone(phone),address,notes:String(f.get("notes")||"").trim(),items:cart.map(x=>({product_id:x.id,quantity:x.qty,size:x.size,color:x.color}))};
   const d=await api("/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
@@ -41,11 +42,11 @@ async function submitOrder(e){
   const waText=["طلب جديد من LADY STORE","رقم الطلب: "+d.order.order_number,"الاسم: "+name,"الهاتف: "+phone,"العنوان: "+address,"المنتجات:",...waLines,"إجمالي المنتجات: "+money(d.order.subtotal??cartSubtotal()),"سعر التوصيل: عند التواصل"].join("\n");
   const waUrl="https://wa.me/"+wa+"?text="+encodeURIComponent(waText);
   $("orderResult").innerHTML='<div class="success-box"><b>تم تسجيل طلبك على الموقع بنجاح.</b><br>رقم الطلب: <b>'+esc(d.order.order_number)+'</b><br>إجمالي المنتجات: <b>'+money(d.order.subtotal??cartSubtotal())+'</b><br>سعر التوصيل: <b>عند التواصل</b><br><a class="button button-gold full-width" style="display:block;text-align:center;margin-top:12px" href="'+esc(waUrl)+'" target="_blank" rel="noopener">اضغطي هنا لتأكيد الطلب عبر واتساب</a><br><small>الطلب محفوظ بالموقع، وواتساب خطوة إضافية للتواصل وتأكيد التفاصيل.</small></div>';
-  if(popup&&!popup.closed)popup.location.href=waUrl;
+  if(waPopup&&!waPopup.closed)waPopup.location.href=waUrl;
   cart=[];saveCart();drawCart();form.reset();await loadProducts();
  }catch(err){
   $("orderResult").innerHTML='<div class="error-box"><b>لم يكتمل إرسال الطلب.</b><br>'+esc(err.message||"حدث خطأ غير متوقع.")+'</div>';
-  const opened=window; 
+  if(waPopup&&!waPopup.closed)waPopup.close(); 
  }finally{btn.dataset.sending="0";btn.disabled=false;btn.textContent="إرسال الطلب";}
 }async function trackOrder(e){e.preventDefault();const f=new FormData(e.target),out=$("trackingResult");out.textContent="جارٍ البحث عن الطلب...";out.className="";try{const d=await api("/track",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:f.get("code"),phone:f.get("phone")})});const labels={new:"طلب جديد",confirmed:"تم تأكيد الطلب",preparing:"قيد التجهيز",shipped:"خرج للتوصيل",delivered:"تم التسليم",cancelled:"تم إلغاء الطلب"};out.className="track-result track-success";out.innerHTML='<span class="track-status">'+esc(labels[d.status]||d.status)+'</span><br>رقم الطلب: '+esc(d.order_number)+' · الإجمالي: '+money(d.total);}catch(err){out.className="track-result track-error";out.textContent=err.message;}}
 async function loadSettings(){try{const d=await api("/settings");settings=d.settings||{};deliveryFee=Number(settings.delivery_fee||0);const phone=settings.customer_service_phone||"01221243630",wa=settings.whatsapp_phone||"201221243630";$("servicePhone").textContent=phone;$("servicePhone").href="tel:"+phone.replace(/\s/g,"");$("serviceWhatsapp").href="https://wa.me/"+phoneDigits(wa);}catch{deliveryFee=0;}drawCart();}
