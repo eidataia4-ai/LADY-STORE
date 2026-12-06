@@ -1,4 +1,4 @@
-name: Project quality checks
+name: Project quality checks (order identity fix)
 on:
   push:
     branches: [main, rebuild-v2]
