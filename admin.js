@@ -1,4 +1,4 @@
-const API="https://br-steep-bar-beipn5bj-ladyapi.compute.c-9.us-east-2.aws.neon.tech";
+const API="/api";
 const $=id=>document.getElementById(id),money=n=>Number(n||0).toLocaleString("ar-EG")+" ج.م",esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let token=sessionStorage.getItem("lady_admin_token")||"",products=[],orders=[],settings={};
 function digits(v){return String(v||"").replace(/\D/g,"");}
