@@ -1,4 +1,4 @@
-name: Build Neon function bundle
+name: Build Neon function bundle (v2)
 on:
   workflow_dispatch:
   push:
