@@ -66,4 +66,4 @@ if(om&&m==="DELETE"){const q="with target as (select id,status,items from public
  return fail("المسار غير موجود.",404);
 }
 export default {async fetch(request){try{return await route(request);}catch(e){const s=Number(e.status)||(e.code==="P0001"||e.code==="22P02"?400:500);return send({error:e.message||"حدث خطأ غير متوقع."},s);}}};
-// Build updated production image-response handling.
+// Build image delivery endpoint changes.
