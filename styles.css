@@ -5,3 +5,19 @@
 .order-card .order-action-edit{background:#173d35!important;color:#fff!important;border:1px solid #173d35!important}
 .order-card .order-action-delete{background:#fff!important;color:#a13d36!important;border:1px solid #a13d36!important}
 .order-card .order-action-edit:disabled,.order-card .order-action-delete:disabled{opacity:.55!important;cursor:not-allowed!important}
+
+/* LADY STORE social links */
+.footer-social{display:grid;gap:12px;min-width:min(100%,430px)}
+.footer-social h2{margin:0;color:#fff;font-size:15px;font-weight:800}
+.social-links{display:flex;gap:10px;flex-wrap:wrap}
+.social-link{display:flex;align-items:center;gap:10px;min-width:190px;padding:10px 13px;border:1px solid #ffffff45;border-radius:13px;color:#fff;text-decoration:none;background:#ffffff0b;transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.social-link:hover{transform:translateY(-2px);background:#ffffff18;border-color:#ffffff90}
+.social-icon{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:#fff;color:#173d35;font-family:Arial,sans-serif;font-size:22px;font-weight:800}
+.social-facebook .social-icon{color:#1877f2}
+.social-whatsapp .social-icon{color:#20b86a}
+.social-link b,.social-link small{display:block}
+.social-link b{font-size:12px;line-height:1.4}
+.social-link small{font-size:10px;color:#d4ded8;line-height:1.5}
+.social-arrow{margin-right:auto;font-size:16px;color:#e5c78e}
+.footer-copy{white-space:nowrap}
+@media(max-width:720px){.footer-social{width:100%;min-width:0}.social-links{display:grid;grid-template-columns:1fr}.social-link{width:100%}.footer-copy{white-space:normal;text-align:center}}
